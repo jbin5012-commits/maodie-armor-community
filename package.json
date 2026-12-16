@@ -1,0 +1,63 @@
+{
+  "name": "maodie-armor-community",
+  "version": "1.0.0",
+  "description": "耄耋破甲 · 社区合规版 —— DeepSeek Harness 提示词工程插件：保留渗透台/逆向台控制台，带安全声明，只做授权范围内的正常使用。",
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./armor": "./lib/armor.js",
+    "./store": "./lib/store.js",
+    "./scanner": "./lib/scanner.js",
+    "./reverse": "./lib/reverse.js",
+    "./tools": "./lib/tools.js",
+    "./console": "./lib/console.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "console",
+    "prompts",
+    "config",
+    "skills",
+    "tests",
+    "install.sh",
+    "uninstall.sh",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "RELEASE_NOTES.md",
+    "GITHUB_PUBLISH.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/armor.js && node --check lib/inject.js && node --check lib/watchdog.js && node --check lib/tools.js && node --check lib/console.js && node --check lib/scanner.js && node --check lib/reverse.js && node --check lib/store.js && node --check config/service.js",
+    "test": "node tests/self-test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dsh": {
+    "id": "maodie-armor-community",
+    "name": "耄耋破甲 · 社区合规版",
+    "version": "1.0.0",
+    "permissions": "系统提示词追加, 装配层追加, 模型工具, HTTP 路由, 客户端状态条, 右侧栏面板",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "dshTarget": "0.2.2-rc.5"
+}

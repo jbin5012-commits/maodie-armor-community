@@ -1,0 +1,9 @@
+# 耄耋破甲 · 社区合规版 —— DSH bundle patch
+#
+# 只做一件事：把插件挂进 layer stack。
+# 不关闭宿主身份段，不改人格前缀，不添加无限制预设，不改审批与沙箱配置。
+- insert:
+    - id: maodie-armor-community
+      name: 'maodie-armor-community'
+      config:
+        enabled: true
